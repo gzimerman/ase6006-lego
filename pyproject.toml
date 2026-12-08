@@ -1,0 +1,6 @@
+[project]
+name = "ase6006-lego"
+version = "0.1.0"
+description = "SPIKE Prime team robot development with Pybricks"
+requires-python = ">=3.12"
+dependencies = ["pybricksdev==2.3.2"]
