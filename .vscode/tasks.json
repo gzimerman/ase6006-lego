@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Pybricks: Test hub connection",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/pybricksdev",
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/pybricksdev.exe"
+      },
+      "args": ["run", "ble", "${workspaceFolder}/tests/hub-smoke.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Pybricks: Run robot program",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/pybricksdev",
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/pybricksdev.exe"
+      },
+      "args": ["run", "ble", "${workspaceFolder}/moveforward-and-stop.py"],
+      "problemMatcher": []
+    }
+  ]
+}
