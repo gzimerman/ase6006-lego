@@ -8,7 +8,7 @@
       "windows": {
         "command": "${workspaceFolder}/.venv/Scripts/pybricksdev.exe"
       },
-      "args": ["run", "ble", "${workspaceFolder}/tests/hub-smoke.py"],
+      "args": ["run", "ble", "--name", "Boss man", "${workspaceFolder}/tests/hub-smoke.py"],
       "problemMatcher": []
     },
     {
@@ -18,7 +18,7 @@
       "windows": {
         "command": "${workspaceFolder}/.venv/Scripts/pybricksdev.exe"
       },
-      "args": ["run", "ble", "${workspaceFolder}/moveforward-and-stop.py"],
+      "args": ["run", "ble", "--name", "Boss man", "${workspaceFolder}/moveforward-and-stop.py"],
       "problemMatcher": []
     }
   ]

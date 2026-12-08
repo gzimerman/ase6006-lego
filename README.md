@@ -36,14 +36,8 @@ py -3 -m venv .venv
    menu. The program runs on the SPIKE Prime, and output appears in VS Code.
    Stop the program before handing off the hub to another teammate.
 
-These tasks select a nearby Pybricks hub. If multiple hubs are in range,
-use the CLI with the intended hub name:
-
-```sh
-.venv/bin/pybricksdev run ble --name "YOUR HUB NAME" tests/hub-smoke.py
-```
-
-On Windows use `.venv\Scripts\pybricksdev.exe` in that command.
+Both VS Code tasks target the hub named `Boss man`. If you rename the hub,
+update the name in `.vscode/tasks.json`.
 
 ## Work as a team
 
