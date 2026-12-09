@@ -7,6 +7,8 @@ from pybricks.robotics import DriveBase
 from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor
 from pybricks.tools import wait, StopWatch
 
+from jingles import play_jingle
+
 hub = PrimeHub()
 controller = XboxController()
 left_motor = Motor(Port.A, Direction.COUNTERCLOCKWISE)
@@ -44,6 +46,7 @@ b_was_pressed = False
 icon_timer = StopWatch()
 show_icon = False
 a_was_pressed = False
+start_was_pressed = False
 
 # Define custom colors for detection
 Color.CYAN = Color(h=186, s=80, v=40)
@@ -59,6 +62,16 @@ color_sensor.detectable_colors([
 
 while hub.imu.ready():
     buttons = controller.buttons.pressed()
+    start_pressed = Button.MENU in buttons
+    play_menu = start_pressed and not start_was_pressed
+    start_was_pressed = start_pressed
+    if play_menu:
+        drive.brake()
+        arm_motor.brake()
+        back_motor.brake()
+        play_jingle(hub.speaker, wait, "menu")
+        continue
+
     lx, ly = controller.joystick_left()
 
     # Bumpers adjust dpad speed (one bump per press)
@@ -187,31 +200,5 @@ while hub.imu.ready():
         icon_timer.reset()
         show_icon = True
     a_was_pressed = a_pressed
-
-
-    start_pressed = Button.MENU in buttons
-    if start_pressed and not start_was_pressed:
-        # dun dun dun dunnnnn
-        # 🎺 BRR BR-BR BRRRR
-        hub.speaker.beep(784, 200)   # G
-        wait(50)
-        hub.speaker.beep(784, 200)   # G
-        wait(50)
-        hub.speaker.beep(698, 200)   # F
-        wait(50)
-        hub.speaker.beep(784, 200)   # G
-        wait(200)
-        hub.speaker.beep(587, 200)   # D
-        wait(200)
-        hub.speaker.beep(587, 200)   # D
-        wait(50)
-        hub.speaker.beep(784, 200)   # G
-        wait(50)
-        hub.speaker.beep(880, 200)   # A
-        wait(50)
-        hub.speaker.beep(784, 200)   # G
-        wait(50)
-        hub.speaker.beep(880, 400)   # A (hold)
-    start_was_pressed = start_pressed
 
     wait(10)
