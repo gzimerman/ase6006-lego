@@ -22,7 +22,7 @@ _FANFARE = (
 
 # Native Pybricks note scores paired with tempo in beats per minute.
 SCORES = {
-    "menu": (_FANFARE * 3, 91),
+    "menu": (_FANFARE, 91),
 }
 
 
